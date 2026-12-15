@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<div th:fragment="navbar" class="top-navbar">
+
+    <!-- Online Learning logo -->
+    <div class="logo">
+        <h2>Online Learning</h2>
+    </div>
+
+    <div class="navbar-right">
+
+        <!-- Leaderboard link -->
+        <div sec:authorize="isAuthenticated()">
+            <a th:href="@{/leaderboard}" class="btn btn-outline-primary">
+                🏆 Leaderboard
+            </a>
+        </div>
+
+        <!-- Course search -->
+        <form th:action="@{/courses}"
+              method="get"
+              class="header-search">
+
+            <svg class="search-svg"
+                 viewBox="0 0 24 24"
+                 width="15"
+                 height="15"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 4 4"/>
+            </svg>
+
+            <input type="search"
+                   name="search"
+                   placeholder="Search..."
+                   th:value="${search}"
+                   aria-label="Search courses">
+        </form>
+
+        <!-- Profile -->
+        <div sec:authorize="isAuthenticated()" class="profile-area">
+
+            <a th:href="@{/settings}"
+               class="profile-icon"
+               title="My Profile">
+
+                <svg viewBox="0 0 24 24"
+                     width="25"
+                     height="25"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="9" r="3"/>
+                    <path d="M6.5 19c.8-3 2.7-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/>
+                </svg>
+
+            </a>
+
+            <span class="profile-arrow">
+                <svg viewBox="0 0 24 24"
+                     width="14"
+                     height="14"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>
+            </span>
+
+        </div>
+
+        <!-- Logout -->
+        <div sec:authorize="isAuthenticated()">
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="btn btn-outline-danger">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Visitors -->
+        <div sec:authorize="isAnonymous()">
+
+            <a th:href="@{/login}" class="btn btn-primary">
+                Login
+            </a>
+
+            <a th:href="@{/register}" class="btn btn-outline-primary">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
